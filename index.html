@@ -1,0 +1,296 @@
+<!-- FULL PAGE IMPLEMENTATION FOR GALLERY + RIWAYAT (TICKET STYLE) + PESAN TIKET NAV FIX -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travelin - Wisata Baduy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* GLOBAL HIDE FIX */
+.hidden{display:none !important;}
+
+/* ROOT THEME */
+:root {
+  --orange:#f4511e;
+  --orange-dark:#d84315;
+  --card-bg:#ffffff;
+  --bg:#faf7f4;
+  --shadow:0 10px 30px rgba(0,0,0,0.1);
+  --radius:18px;
+  --text:#2c2c2c;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;}
+body{background:var(--bg);color:var(--text);} 
+/* NAVBAR */
+.header{background:#fff;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow);position:sticky;top:0;z-index:10;border-radius:0 0 20px 20px;}
+.logo{font-size:1.8rem;font-weight:700;color:var(--orange);} 
+nav a{margin-left:28px;text-decoration:none;color:#000;font-weight:500;cursor:pointer;} 
+nav a.active{color:var(--orange);} 
+/* SECTION */
+.section{max-width:1200px;margin:auto;padding:30px;} 
+.page-title{font-size:2rem;margin-bottom:25px;font-weight:600;} 
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;} 
+.gallery-grid img{width:100%;height:240px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);cursor:pointer;transition:.3s;} 
+.gallery-grid img:hover{transform:scale(1.03);} 
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:99;} 
+#lightbox img{max-width:90%;max-height:90%;border-radius:20px;box-shadow:var(--shadow);} 
+.hidden{display:none;} 
+/* RIWAYAT */
+.ticket-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:20px;} 
+.ticket-card{background:#fff;padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);} 
+.ticket-card h3{font-size:1.2rem;margin-bottom:6px;} 
+.ticket-card .name{font-weight:500;margin-bottom:10px;} 
+.ticket-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px;} 
+.status-btn{padding:8px 20px;border-radius:12px;border:none;color:#fff;font-weight:600;cursor:pointer;} 
+.btn-pending{background:#b58b00;} 
+.btn-process{background:#0d6efd;} 
+.btn-done{background:#2e7d32;} 
+/* PESAN TIKET */
+.form-wrapper{max-width:700px;margin:auto;background:#fff;padding:25px;border-radius:var(--radius);box-shadow:var(--shadow);} 
+input,select,textarea{width:100%;padding:12px;margin:10px 0;border-radius:12px;border:1px solid #ddd;} 
+.btn-primary{width:100%;padding:14px;background:var(--orange);color:#fff;font-size:1.1rem;border:none;border-radius:12px;font-weight:600;margin-top:10px;cursor:pointer;} 
+/* POPUP */
+#successPopup{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:50;} 
+.popup-box{background:#fff;padding:35px 40px;border-radius:20px;text-align:center;box-shadow:var(--shadow);} 
+.popup-box button{margin-top:12px;padding:10px 20px;background:var(--orange);color:#fff;border:none;border-radius:10px;font-weight:600;cursor:pointer;}
+</style>
+</head>
+<body>
+<header class="header">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <img src="baduy.jpeg" style="height:45px;width:auto;object-fit:contain;">
+    <div class="logo">Travelin</div>
+  </div>
+  <nav>
+    <a id="nav-home" onclick="showSection('home')" class="active">HOME</a>
+    <a id="nav-pesan" onclick="showSection('pesan')">PESAN TIKET</a>
+    <a id="nav-gallery" onclick="showSection('gallery')">GALLERY</a>
+    <a id="nav-history" onclick="showSection('history')">RIWAYAT</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home-section" class="section">
+  <div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:space-between;">
+    <div style="flex:1;min-width:300px;">
+      <h1 class="page-title">Paket Wisata Baduy</h1>
+      <p style="opacity:.8;margin-bottom:25px;">Selamat datang di Travelin, tempat pesan tiket wisata Baduy termudah.</p>
+      <a onclick="showSection('pesan')" style="padding:14px 28px;background:var(--orange);color:#fff;border-radius:14px;text-decoration:none;font-weight:600;cursor:pointer;box-shadow:var(--shadow);">Pesan Tiket Sekarang</a>
+    </div>
+
+    <div style="flex:1;min-width:300px;display:flex;justify-content:center;">
+      <img src="baduy_.jpeg" style="width:100%;max-width:420px;border-radius:20px;box-shadow:var(--shadow);object-fit:cover;">
+    </div>
+  </div>
+  <div style="margin-top:50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:25px;">
+
+    <div style="background:#fff;padding:25px;border-radius:20px;box-shadow:var(--shadow);">
+      <h2 style="font-size:1.4rem;text-align:center;margin-bottom:12px;">Paket 1 – Baduy Luar</h2>
+      <p>Durasi: 1 Hari<br>Trip Santai – Cocok untuk pemula<br>Explore Kampung Baduy Luar<br>Guide Lokal</p>
+      <h3 style="color:#d84315;text-align:center;margin:15px 0;font-weight:700;">Rp 10.000 / orang</h3>
+      <div style="text-align:center;">
+        <button onclick="showSection('pesan')" style="padding:10px 22px;background:var(--orange);border:none;border-radius:12px;color:#fff;font-weight:600;cursor:pointer;">Pesan Sekarang</button>
+      </div>
+    </div>
+
+    <div style="background:#fff;padding:25px;border-radius:20px;box-shadow:var(--shadow);">
+      <h2 style="font-size:1.4rem;text-align:center;margin-bottom:12px;">Paket 2 – Baduy Dalam</h2>
+      <p>Durasi: 1 Hari<br>Trip Santai – Cocok untuk pemula<br>Explore Kampung Baduy Dalam<br>Guide Lokal</p>
+      <h3 style="color:#d84315;text-align:center;margin:15px 0;font-weight:700;">Rp 20.000 / orang</h3>
+      <div style="text-align:center;">
+        <button onclick="showSection('pesan')" style="padding:10px 22px;background:var(--orange);border:none;border-radius:12px;color:#fff;font-weight:600;cursor:pointer;">Pesan Sekarang</button>
+      </div>
+    </div>
+
+  </div>
+
+<!-- SOSIAL MEDIA IKON -->
+<div style="margin-top:35px; display:flex; flex-direction:column; gap:10px;">
+  <span style='font-weight:600;font-size:18px;'>Hubungi Kami</span>
+  <a href="https://wa.me/6285811680422" target="_blank" style="text-decoration:none; width:35px; height:35px;">
+    <svg width="35" height="35" fill="black" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
+  </a>
+
+  <span style='font-weight:600;font-size:18px;margin-top:12px;'>Sosial Media Kami</span>
+  <a href="https://instagram.com/desa_travel.id01" target="_blank" style="text-decoration:none; width:35px; height:35px;">
+    <svg width="35" height="35" fill="black" viewBox="0 0 24 24">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+    </svg>
+  </a>
+</div>
+
+</section>
+<!-- PESAN TIKET -->
+<section id="pesan-section" class="section hidden">
+  <h1 class="page-title">Form Pemesanan Tiket Baduy</h1>
+  <div class="form-wrapper">
+    <form id="pesanForm">
+      <label>Nama Lengkap *</label>
+      <input id="name" required>
+      <label>No. Whatsapp *</label>
+      <input id="phone" required>
+      <label>Email</label>
+      <input id="email">
+      <label>Pilih Paket *</label>
+      <select id="package" required>
+        <option value="">-- pilih paket --</option>
+        <option>Paket 1 - Baduy Luar</option>
+        <option>Paket 2 - Baduy Dalam</option>
+      </select>
+      <label>Jumlah Orang *</label>
+      <input type="number" id="participants" min="1" required>
+      <label>Tanggal *</label>
+      <input type="date" id="date" required>
+      <label>Catatan</label>
+      <textarea id="message" rows="3"></textarea>
+
+      <label>Metode Pembayaran *</label>
+      <select id="payment" required>
+        <option value="">-- pilih metode --</option>
+        <option>DANA - 085811680422</option>
+        <option>SeaBank - 1234567890(contoh)</option>
+      </select>
+      <button class="btn-primary" type="submit">KIRIM PESANAN</button>
+    </form>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery-section" class="section hidden">
+  <h1 class="page-title">Gallery</h1>
+  <div class="gallery-grid">
+    <img src="wisata1.jpeg">
+    <img src="wisata2.jpeg">
+    <img src="wisata3.jpeg">
+    <img src="wisata4.jpeg">
+    <img src="wisata5.jpeg">
+    <img src="wisata6.jpeg">
+  </div>
+</section>
+
+<!-- RIWAYAT -->
+<section id="history-section" class="section hidden">
+  <h1 class="page-title">Riwayat Pesanan</h1>
+  <div id="ticketContainer" class="ticket-grid"></div>
+</section>
+
+<!-- SUCCESS POPUP -->
+<div id="successPopup" class="hidden">
+  <div class="popup-box">
+    <h2>✔ Pesanan Berhasil!</h2>
+    <p>Terima kasih telah memesan tiket Baduy.</p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="hidden"><img id="lightbox-img"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function showSection(sec){
+  document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+  $(sec+'-section').classList.remove('hidden');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  $('nav-'+sec).classList.add('active');
+  if(sec==='gallery') initLightbox();
+  if(sec==='history') renderHistory();
+}
+
+// LIGHTBOX
+function initLightbox(){
+  document.querySelectorAll('.gallery-grid img').forEach(img=>{
+    img.onclick=()=>{
+      $('lightbox-img').src=img.src;
+      $('lightbox').classList.remove('hidden');
+    }
+  })
+}
+$('lightbox').onclick=()=>$('lightbox').classList.add('hidden');
+
+// FORM SUBMIT
+$('pesanForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const data={
+    paket:$('package').value,
+    nama:$('name').value,
+    phone:$('phone').value,
+    email:$('email').value,
+    tanggal:$('date').value,
+    jumlah:$('participants').value,
+    catatan:$('message').value,
+    metode:$('payment').value,
+    nopay:($('payment').value.includes('DANA') ? '085811680422' : '1234567890'),
+    total:(($('package').value.includes('Luar')?10000:20000) * Number($('participants').value)),
+    status:getStatus(),
+  };
+  let h=JSON.parse(localStorage.getItem('tickets')||'[]');
+  h.push(data);
+  localStorage.setItem('tickets',JSON.stringify(h));
+  $('successPopup').classList.remove('hidden');
+  this.reset();
+});
+function closePopup(){ $('successPopup').classList.add('hidden'); showSection('history'); }
+
+// STATUS SYSTEM
+function getStatus(){
+  const r=Math.random();
+  if(r<0.4) return {text:'Pending',class:'btn-pending'};
+  if(r<0.8) return {text:'Diproses',class:'btn-process'};
+  return {text:'Selesai',class:'btn-done'};
+}
+
+// RENDER HISTORY
+function renderHistory(){
+  const box=$('ticketContainer');
+  box.innerHTML='';
+  let h=JSON.parse(localStorage.getItem('tickets')||'[]');
+  if(h.length===0){ box.innerHTML='<p>Belum ada riwayat.</p>'; return; }
+  h.forEach((t,idx)=>{
+    const div=document.createElement('div');
+    div.className='ticket-card';
+    div.innerHTML=`
+      <h3>Detail Pesanan</h3>
+      <p>Nama: ${t.nama}</p>
+      <p>No. HP: ${t.phone || '-'}</p>
+      <p>Email: ${t.email || '-'}</p>
+      <p>Jumlah Peserta: ${t.jumlah}</p>
+      <p>Tanggal: ${t.tanggal}</p>
+      <p>Catatan: ${t.catatan || '-'}</p>
+      <br>
+      <h3>Item Pesanan</h3>
+      <p>Paket: ${t.paket}</p>
+      <br>
+      <h3>Pembayaran</h3>
+      <p>Metode: ${t.metode || '-'}</p>
+      <p>No. Pembayaran: ${t.nopay || '-'}</p>
+      <p>Total: Rp ${t.total || '-'}</p>
+      <div class='ticket-bottom'>
+        <button onclick="deleteHistory(${idx})" style="background:none;border:none;font-size:22px;cursor:pointer;"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/></svg></button>
+        
+      </div>`;
+    box.appendChild(div);
+  });
+}
+function deleteHistory(i){
+  let h=JSON.parse(localStorage.getItem('tickets')||'[]');
+  h.splice(i,1);
+  localStorage.setItem('tickets',JSON.stringify(h));
+  renderHistory();
+}
+</script>
+</footer>
+
+<footer style="text-align:center;padding:25px 10px;margin-top:50px;background:#fff;border-radius:20px 20px 0 0;box-shadow:var(--shadow);">
+    <p>&copy; 2025 Travelin. All Rights Reserved.</p>
+    <p>Explore Indonesia with Us! 🇮🇩</p>
+</footer>
+</body>
+</html>
